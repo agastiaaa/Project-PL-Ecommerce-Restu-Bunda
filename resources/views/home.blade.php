@@ -5,6 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
     <title>Beranda — Restu Bunda Snack | Kripik Sanjai Khas Minang</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -12,6 +17,14 @@
     <style>
         html {
             scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .font-heading {
+            font-family: 'Outfit', sans-serif;
         }
 
         /* Animasi Halus Saat Halaman Digulir (Smooth Scroll Reveal) */
@@ -67,29 +80,29 @@
         <!-- ===================================================================== -->
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-12">
             <div class="bg-white rounded-3xl border border-gray-200/90 shadow-sm overflow-hidden relative">
-                <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
+                <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
 
-                    <!-- Kolom Kiri: Headline, Teks Pengantar & Tombol Aksi -->
-                    <div class="lg:col-span-7 p-7 sm:p-10 lg:p-14 relative z-10 reveal-scroll">
-                        <div
-                            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-50 border border-amber-200/80 text-amber-800 text-xs font-bold tracking-wide mb-5">
-                            <span class="w-2 h-2 rounded-full bg-[#F1BC36]"></span>
-                            <span>Camilan Otentik Pekanbaru &amp; Sumatera Barat</span>
-                        </div>
-
+                    <!-- Kolom Kiri: Headline, Logo Tengah, Deskripsi & Tombol CTA -->
+                    <div
+                        class="lg:col-span-7 p-7 sm:p-10 lg:p-14 relative z-10 reveal-scroll text-center flex flex-col items-center justify-center">
                         <h1
-                            class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gray-900 tracking-tight leading-[1.15] mb-5">
-                            Renyah Gurih Kripik Sanjai <span class="text-amber-600">Restu Bunda Snack</span>
+                            class="font-heading text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-gray-900 tracking-tight leading-[1.15] mb-6">
+                            Renyah Gurih Kripik Sanjai
+                            <span class="sr-only">Restu Bunda Snack</span>
+                            <img src="{{ asset('images/logo1.png') }}" alt="Restu Bunda Snack"
+                                class="mx-auto mt-5 sm:mt-6 h-16 sm:h-20 lg:h-24 w-auto object-contain">
                         </h1>
 
-                        <p class="text-sm sm:text-base lg:text-lg text-gray-600 leading-relaxed max-w-xl mb-8">
-                            Teks contoh pengantar singkat mengenai kelezatan olahan singkong pilihan yang diiris tipis,
-                            digoreng renyah, dan dibalut racikan bumbu balado rumahan tanpa bahan pengawet. Cocok untuk
-                            teman santai maupun buah tangan keluarga.
+                        <p
+                            class="text-sm sm:text-base lg:text-[17px] text-gray-600 leading-relaxed max-w-xl mx-auto mb-8">
+                            Lorem ipsum dolor sit amet consectetur adipisicing elit. Veritatis modi expedita natus
+                            distinctio consequatur nisi amet quis ut, corrupti veniam dolorum, beatae repellendus
+                            asperiores inventore voluptatem, suscipit tempore dolorem vitae ipsam autem. Accusamus,
+                            porro itaque?
                         </p>
 
                         <!-- Tombol CTA Utama -->
-                        <div class="flex flex-wrap items-center gap-3.5">
+                        <div class="flex flex-wrap items-center justify-center gap-3.5">
                             <a href="{{ url('/katalog') }}"
                                 class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-[#F1BC36] hover:bg-[#dfa61f] text-gray-950 font-extrabold text-sm shadow-sm hover:shadow transition-all">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -109,32 +122,15 @@
                                 </svg>
                             </a>
                         </div>
-
-                        <!-- Ringkasan Singkat di Bawah Tombol -->
-                        <div class="mt-8 pt-6 border-t border-gray-100 grid grid-cols-3 gap-4 max-w-md">
-                            <div>
-                                <p class="text-lg sm:text-xl font-black text-gray-900">100%</p>
-                                <p class="text-xs text-gray-500">Cabai Merah Asli</p>
-                            </div>
-                            <div>
-                                <p class="text-lg sm:text-xl font-black text-gray-900">Rp 10rb</p>
-                                <p class="text-xs text-gray-500">Harga Mulai Dari</p>
-                            </div>
-                            <div>
-                                <p class="text-lg sm:text-xl font-black text-gray-900">Setiap Hari</p>
-                                <p class="text-xs text-gray-500">Produksi Segar</p>
-                            </div>
-                        </div>
                     </div>
 
-                    <!-- Kolom Kanan: Visual Produk Unggulan -->
+                    <!-- Kolom Kanan: Visual Produk Unggulan (lado.jpg) -->
                     <div
-                        class="lg:col-span-5 p-6 sm:p-8 lg:p-10 bg-gradient-to-br from-amber-50/70 via-gray-50 to-amber-100/40 h-full flex items-center justify-center relative reveal-scroll reveal-delay-100">
+                        class="lg:col-span-5 p-6 sm:p-8 lg:p-10 bg-gradient-to-br from-amber-50/70 via-gray-50 to-amber-100/40 flex items-center justify-center relative">
                         <div class="relative w-full max-w-md">
                             <div
                                 class="rounded-3xl overflow-hidden shadow-xl border-4 border-white aspect-[4/3] lg:aspect-square">
-                                <img src="{{ asset('images/lado.png') }}"
-                                    alt="Kripik Sanjai Balado Restu Bunda Snack"
+                                <img src="{{ asset('images/lado.png') }}" alt="Kripik Sanjai Balado Restu Bunda Snack"
                                     class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
                             </div>
 
@@ -155,7 +151,6 @@
                             </div>
                         </div>
                     </div>
-
                 </div>
             </div>
         </section>
@@ -283,12 +278,304 @@
                         </div>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SECTION 3: KEUNGGULAN PRODUK & JAMINAN KUALITAS                       -->
+        <!-- ===================================================================== -->
+        <section id="keunggulan" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+            <!-- Header Section 3 -->
+            <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12 reveal-scroll">
+                <span
+                    class="inline-block px-3.5 py-1.5 rounded-full bg-amber-100/80 text-amber-900 text-xs font-bold uppercase tracking-wider mb-3">
+                    Keunggulan Produk
+                </span>
+                <h2
+                    class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-gray-900 tracking-tight mb-3">
+                    Kenapa Memilih Camilan Restu Bunda?
+                </h2>
+                <p class="text-sm sm:text-base text-gray-600 leading-relaxed">
+                    Setiap bungkus keripik diolah dengan standar kebersihan dapur rumahan untuk menjaga keaslian rasa
+                    dan kerenyahan di setiap gigitan.
+                </p>
+            </div>
+
+            <!-- Grid 4 Kartu Keunggulan -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+
+                <!-- Kartu 1 -->
+                <div
+                    class="bg-white rounded-3xl p-6 sm:p-7 border border-gray-200/90 shadow-sm hover:border-amber-300 hover:-translate-y-1 transition-all duration-300 reveal-scroll">
+                    <div
+                        class="w-12 h-12 rounded-2xl bg-[#F1BC36]/20 text-amber-800 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9.879 16.121A3 3 0 1012.015 11L11 14H9c0 .768.293 1.536.879 2.121z" />
+                        </svg>
+                    </div>
+                    <h3 class="font-heading text-lg font-extrabold text-gray-900 mb-2">
+                        Bumbu Balado Asli
+                    </h3>
+                    <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                        Diracik dari cabai merah segar dan rempah pilihan tanpa campuran pewarna maupun pengawet
+                        sintetis.
+                    </p>
+                </div>
+
+                <!-- Kartu 2 -->
+                <div
+                    class="bg-white rounded-3xl p-6 sm:p-7 border border-gray-200/90 shadow-sm hover:border-amber-300 hover:-translate-y-1 transition-all duration-300 reveal-scroll reveal-delay-100">
+                    <div
+                        class="w-12 h-12 rounded-2xl bg-[#F1BC36]/20 text-amber-800 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                        </svg>
+                    </div>
+                    <h3 class="font-heading text-lg font-extrabold text-gray-900 mb-2">
+                        Renyah Tahan Lama
+                    </h3>
+                    <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                        Irisan singkong tipis yang digoreng pada suhu pas sehingga terasa garing, ringan, dan tidak
+                        berminyak.
+                    </p>
+                </div>
+
+                <!-- Kartu 3 -->
+                <div
+                    class="bg-white rounded-3xl p-6 sm:p-7 border border-gray-200/90 shadow-sm hover:border-amber-300 hover:-translate-y-1 transition-all duration-300 reveal-scroll reveal-delay-200">
+                    <div
+                        class="w-12 h-12 rounded-2xl bg-[#F1BC36]/20 text-amber-800 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+                        </svg>
+                    </div>
+                    <h3 class="font-heading text-lg font-extrabold text-gray-900 mb-2">
+                        Harga Ramah Kantong
+                    </h3>
+                    <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                        Tersedia pilihan kemasan praktis mulai Rp 10.000 hingga Rp 15.000 untuk camilan harian maupun
+                        oleh-oleh.
+                    </p>
+                </div>
+
+                <!-- Kartu 4 -->
+                <div
+                    class="bg-white rounded-3xl p-6 sm:p-7 border border-gray-200/90 shadow-sm hover:border-amber-300 hover:-translate-y-1 transition-all duration-300 reveal-scroll reveal-delay-300">
+                    <div
+                        class="w-12 h-12 rounded-2xl bg-[#F1BC36]/20 text-amber-800 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                    </div>
+                    <h3 class="font-heading text-lg font-extrabold text-gray-900 mb-2">
+                        Kemasan Rapat &amp; Higienis
+                    </h3>
+                    <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                        Dikemas rapat segera setelah penirisan selesai agar kualitas rasa tetap terjaga hingga sampai ke
+                        tangan Anda.
+                    </p>
+                </div>
 
             </div>
         </section>
 
-        <!-- AREA SECTION SELANJUTNYA (SECTION 3 - 6) AKAN DITAMBAHKAN DI SINI -->
+        <!-- ===================================================================== -->
+        <!-- SECTION 4: CUPLIKAN PRODUK TERLARIS (BEST SELLER PREVIEW)             -->
+        <!-- ===================================================================== -->
+        <section id="produk-terlaris" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+            <!-- Header Section 4 -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal-scroll">
+                <div>
+                    <span
+                        class="inline-block px-3.5 py-1.5 rounded-full bg-amber-100/80 text-amber-900 text-xs font-bold uppercase tracking-wider mb-3">
+                        Cuplikan Etalase
+                    </span>
+                    <h2
+                        class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-gray-900 tracking-tight">
+                        Varian Produk Terlaris Kami
+                    </h2>
+                </div>
+                <p class="text-sm text-gray-600 max-w-md leading-relaxed">
+                    Intip beberapa varian keripik favorit pelanggan di Pekanbaru sebelum memilih seluruh koleksi rasa di
+                    halaman katalog.
+                </p>
+            </div>
 
+            <!-- Grid 4 Kartu Produk Terlaris -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+
+                <!-- Produk 1 -->
+                <div
+                    class="bg-white rounded-3xl border border-gray-200/90 shadow-sm overflow-hidden flex flex-col justify-between group hover:border-amber-300 hover:shadow-md transition-all duration-300 reveal-scroll">
+                    <div>
+                        <div class="relative h-48 overflow-hidden bg-gray-100">
+                            <img src="{{ asset('images/lado.png') }}" alt="Kripik Sanjai Balado Merah"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span
+                                class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#F1BC36] text-gray-950 text-[11px] font-extrabold shadow-xs">
+                                Terlaris #1
+                            </span>
+                            <span
+                                class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-white/90 backdrop-blur-xs text-gray-800 text-[11px] font-bold">
+                                Varian 15k
+                            </span>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-heading text-base sm:text-lg font-extrabold text-gray-900 mb-1.5">
+                                Kripik Sanjai Balado Merah
+                            </h3>
+                            <p class="text-xs text-gray-600 leading-relaxed">
+                                Irisan singkong bulat renyah dengan balutan sambal balado merah manis pedas khas Minang.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-5 pb-5 pt-3 border-t border-gray-100 flex items-center justify-between gap-2">
+                        <div>
+                            <span class="block text-[10px] text-gray-400 uppercase font-semibold">Harga Satuan</span>
+                            <span class="font-heading text-lg font-black text-gray-900">Rp 15.000</span>
+                        </div>
+                        <a href="{{ route('katalog') }}"
+                            class="px-3.5 py-2 rounded-xl bg-gray-100 hover:bg-[#F1BC36] text-gray-900 font-bold text-xs transition-colors">
+                            Pesan
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Produk 2 -->
+                <div
+                    class="bg-white rounded-3xl border border-gray-200/90 shadow-sm overflow-hidden flex flex-col justify-between group hover:border-amber-300 hover:shadow-md transition-all duration-300 reveal-scroll reveal-delay-100">
+                    <div>
+                        <div class="relative h-48 overflow-hidden bg-gray-100">
+                            <img src="{{ asset('images/lado.png') }}" alt="Sanjai Lidi Pedas"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span
+                                class="absolute top-3 left-3 px-3 py-1 rounded-full bg-gray-900 text-white text-[11px] font-bold shadow-xs">
+                                Favorit
+                            </span>
+                            <span
+                                class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-white/90 backdrop-blur-xs text-gray-800 text-[11px] font-bold">
+                                Varian 15k
+                            </span>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-heading text-base sm:text-lg font-extrabold text-gray-900 mb-1.5">
+                                Sanjai Lidi Pedas
+                            </h3>
+                            <p class="text-xs text-gray-600 leading-relaxed">
+                                Potongan singkong memanjang seukuran lidi yang ekstra garing dengan bumbu pedas gurih.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-5 pb-5 pt-3 border-t border-gray-100 flex items-center justify-between gap-2">
+                        <div>
+                            <span class="block text-[10px] text-gray-400 uppercase font-semibold">Harga Satuan</span>
+                            <span class="font-heading text-lg font-black text-gray-900">Rp 15.000</span>
+                        </div>
+                        <a href="{{ route('katalog') }}"
+                            class="px-3.5 py-2 rounded-xl bg-gray-100 hover:bg-[#F1BC36] text-gray-900 font-bold text-xs transition-colors">
+                            Pesan
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Produk 3 -->
+                <div
+                    class="bg-white rounded-3xl border border-gray-200/90 shadow-sm overflow-hidden flex flex-col justify-between group hover:border-amber-300 hover:shadow-md transition-all duration-300 reveal-scroll reveal-delay-200">
+                    <div>
+                        <div class="relative h-48 overflow-hidden bg-gray-100">
+                            <img src="{{ asset('images/lado.png') }}" alt="Stik Singkong Balado"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span
+                                class="absolute top-3 left-3 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">
+                                Praktis
+                            </span>
+                            <span
+                                class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-white/90 backdrop-blur-xs text-gray-800 text-[11px] font-bold">
+                                Varian 10k
+                            </span>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-heading text-base sm:text-lg font-extrabold text-gray-900 mb-1.5">
+                                Stik Singkong Balado
+                            </h3>
+                            <p class="text-xs text-gray-600 leading-relaxed">
+                                Camilan stik renyah berbumbu balado gurih dalam kemasan ekonomis pas untuk teman santai.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-5 pb-5 pt-3 border-t border-gray-100 flex items-center justify-between gap-2">
+                        <div>
+                            <span class="block text-[10px] text-gray-400 uppercase font-semibold">Harga Satuan</span>
+                            <span class="font-heading text-lg font-black text-gray-900">Rp 10.000</span>
+                        </div>
+                        <a href="{{ route('katalog') }}"
+                            class="px-3.5 py-2 rounded-xl bg-gray-100 hover:bg-[#F1BC36] text-gray-900 font-bold text-xs transition-colors">
+                            Pesan
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Produk 4 -->
+                <div
+                    class="bg-white rounded-3xl border border-gray-200/90 shadow-sm overflow-hidden flex flex-col justify-between group hover:border-amber-300 hover:shadow-md transition-all duration-300 reveal-scroll reveal-delay-300">
+                    <div>
+                        <div class="relative h-48 overflow-hidden bg-gray-100">
+                            <img src="{{ asset('images/lado.png') }}" alt="Kripik Tempe Gurih"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span
+                                class="absolute top-3 left-3 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">
+                                Renyah
+                            </span>
+                            <span
+                                class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-white/90 backdrop-blur-xs text-gray-800 text-[11px] font-bold">
+                                Varian 10k
+                            </span>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="font-heading text-base sm:text-lg font-extrabold text-gray-900 mb-1.5">
+                                Kripik Tempe Gurih
+                            </h3>
+                            <p class="text-xs text-gray-600 leading-relaxed">
+                                Keripik tempe tipis berbalut tepung bumbu rempah gurih dengan aroma daun jeruk segar.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-5 pb-5 pt-3 border-t border-gray-100 flex items-center justify-between gap-2">
+                        <div>
+                            <span class="block text-[10px] text-gray-400 uppercase font-semibold">Harga Satuan</span>
+                            <span class="font-heading text-lg font-black text-gray-900">Rp 10.000</span>
+                        </div>
+                        <a href="{{ route('katalog') }}"
+                            class="px-3.5 py-2 rounded-xl bg-gray-100 hover:bg-[#F1BC36] text-gray-900 font-bold text-xs transition-colors">
+                            Pesan
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Tombol Besar Menuju Halaman Katalog Lengkap -->
+            <div class="mt-10 text-center reveal-scroll">
+                <a href="{{ route('katalog') }}"
+                    class="inline-flex items-center gap-2.5 px-7 py-4 rounded-2xl bg-[#F1BC36] hover:bg-[#dfa61f] text-gray-950 font-extrabold text-sm shadow-sm hover:shadow transition-all">
+                    <span>Lihat Semua Varian di Katalog</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                            d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                </a>
+            </div>
+        </section>
     </main>
 
     <!-- Script Observer untuk Animasi Smooth Scroll Reveal -->

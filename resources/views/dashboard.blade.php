@@ -35,7 +35,7 @@
 
         <!-- SIDEBAR OWNER (Warna Tema: #F1BC36) -->
         <aside
-            class="w-full lg:w-72 bg-[#F1F1F1] text-gray-950 flex flex-col justify-between shrink-0 shadow-lg lg:min-h-screen sticky top-0 z-30">
+            class="w-full lg:w-72 bg-[#FFFF] text-gray-950 flex flex-col justify-between shrink-0 shadow-lg lg:min-h-screen sticky top-0 z-30">
             <div>
                 <!-- Brand Logo & Header -->
                 <div class="p-6 border-b border-black/10 flex items-center justify-between">
