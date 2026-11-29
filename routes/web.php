@@ -1,0 +1,44 @@
+<?php
+
+use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\OwnerController;
+use App\Http\Controllers\ProfileController;
+use App\Models\Produk;
+use App\Models\TokoMitra;
+use Illuminate\Support\Facades\Route;
+
+// Halaman Utama / Landing Page (resources/views/home.blade.php)
+Route::get('/', function () {
+    return view('home');
+})->name('home');
+
+// Halaman Katalog Produk (resources/views/katalog.blade.php)
+Route::get('/katalog', function () {
+    $produk = Produk::all();
+    $tokoMitra = TokoMitra::all();
+
+    return view('katalog', compact('produk', 'tokoMitra'));
+})->name('katalog');
+
+Route::middleware(['auth', 'verified'])->group(function () {
+    // Owner Dashboard & Operational Management
+    Route::get('/dashboard', [OwnerController::class, 'index'])->name('dashboard');
+
+    // Product CRUD Management by Owner
+    Route::post('/owner/produk', [OwnerController::class, 'storeProduk'])->name('owner.produk.store');
+    Route::put('/owner/produk/{produk}', [OwnerController::class, 'updateProduk'])->name('owner.produk.update');
+    Route::delete('/owner/produk/{produk}', [OwnerController::class, 'destroyProduk'])->name('owner.produk.destroy');
+
+    // Order Status Update & Cancellation with Auto-Rollback Stock
+    Route::patch('/owner/pesanan/{pesanan}/status', [OwnerController::class, 'updateStatusPesanan'])->name('owner.pesanan.status');
+    Route::post('/owner/pesanan/{pesanan}/batal', [OwnerController::class, 'batalkanPesanan'])->name('owner.pesanan.batal');
+});
+
+Route::middleware('auth')->group(function () {
+    Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
+require __DIR__.'/auth.php';
