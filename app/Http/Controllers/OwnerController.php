@@ -44,7 +44,7 @@ class OwnerController extends Controller
             ->take(5)
             ->get();
 
-        return view('dashboard', compact(
+        return view('owner.dashboard', compact(
             'totalPenjualan',
             'totalPesananCount',
             'pesananPerluDiprosesCount',

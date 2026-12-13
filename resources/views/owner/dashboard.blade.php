@@ -31,17 +31,17 @@
 <body class="bg-[#F1F1F1] text-gray-800 antialiased selection:bg-[#F1BC36] selection:text-black min-h-screen"
     x-data="ownerDashboardApp()">
 
-    <div class="flex flex-col lg:flex-row min-h-screen">
+    <div class="flex flex-col lg:flex-row min-h-screen lg:h-screen lg:overflow-hidden">
 
         <!-- SIDEBAR OWNER -->
         <aside
-            class="w-full lg:w-72 bg-white text-gray-950 flex flex-col justify-between shrink-0 shadow-lg lg:min-h-screen sticky top-0 z-30">
+            class="w-full lg:w-72 bg-white text-gray-950 flex flex-col justify-between shrink-0 shadow-lg lg:h-screen z-30">
             <div>
                 <!-- Brand Logo & Header -->
-                <div class="p-6 border-b border-black/10 flex items-center justify-between">
+                <div class="p-5 border-b border-black/10 flex items-center justify-between">
                     <a href="{{ url('/') }}" class="flex items-center group shrink-0">
                         <img src="{{ asset('images/logo1.png') }}" alt="Logo Restu Bunda Snack"
-                            class="h-8 sm:h-9 md:h-10 xl:h-11 w-auto object-contain group-hover:scale-105 transition-transform duration-200">
+                            class="h-8 sm:h-9 md:h-10 w-auto object-contain group-hover:scale-105 transition-transform duration-200">
                     </a>
 
                     <!-- Mobile Toggle Menu Button -->
@@ -55,61 +55,51 @@
                 </div>
 
                 <!-- Navigation Links -->
-                <nav class="p-4 space-y-1.5" :class="mobileMenuOpen ? 'block' : 'hidden lg:block'">
-                    <p class="px-3 text-[10px] font-extrabold uppercase tracking-wider text-black/50 mb-2">
+                <nav class="p-3.5 space-y-1" :class="mobileMenuOpen ? 'block' : 'hidden lg:block'">
+                    <p class="px-3 text-[10px] font-extrabold uppercase tracking-wider text-black/50 mb-1.5">
                         Menu Utama
                     </p>
 
-                    <!-- Tab 1: Dashboard Ringkasan -->
                     <a href="{{ route('dashboard') }}"
-                        :class="currentTab === 'overview' ? 'bg-gray-950 text-white font-bold shadow-md' :
-                            'text-gray-950 hover:bg-black/10 font-semibold'"
-                        class="w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-xs transition text-left">
+                        class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs bg-gray-950 text-white font-bold shadow-md transition">
                         <span class="text-base">📊</span>
                         <span>Ringkasan &amp; Monitoring</span>
                     </a>
 
-                    <!-- Tab 2: Master Produk & Stok -->
                     <a href="{{ route('owner.master-produk') }}"
-                        class="w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-xs text-gray-950 hover:bg-black/10 font-semibold transition text-left">
+                        class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs text-gray-950 hover:bg-black/10 font-semibold transition">
                         <div class="flex items-center gap-3">
                             <span class="text-base">📦</span>
                             <span>Master Produk &amp; Stok</span>
                         </div>
                         <span class="text-[10px] px-2 py-0.5 rounded-full font-extrabold bg-black/15 text-black">
-                            {{ count($daftarProduk) }}
+                            {{ count($daftarProduk ?? []) }}
                         </span>
                     </a>
 
-                    <!-- Tab 3: Pesanan & Transaksi B2C -->
-                    <button @click="currentTab = 'pesanan'" type="button"
-                        :class="currentTab === 'pesanan' ? 'bg-gray-950 text-white font-bold shadow-md' :
-                            'text-gray-950 hover:bg-black/10 font-semibold'"
-                        class="w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-xs transition text-left">
+                    <a href="{{ route('owner.retail-b2c') }}"
+                        class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs text-gray-950 hover:bg-black/10 font-semibold transition">
                         <div class="flex items-center gap-3">
                             <span class="text-base">🛒</span>
                             <span>Pesanan Retail B2C</span>
                         </div>
-                        @if ($pesananPerluDiprosesCount > 0)
+                        @if (($pesananPerluDiprosesCount ?? 0) > 0)
                             <span
                                 class="text-[10px] px-2 py-0.5 rounded-full font-black bg-red-600 text-white animate-pulse">
                                 {{ $pesananPerluDiprosesCount }} Baru
                             </span>
                         @endif
-                    </button>
+                    </a>
 
-                    <!-- Tab 4: Konsinyasi B2B -->
-                    <button @click="currentTab = 'konsinyasi'" type="button"
-                        :class="currentTab === 'konsinyasi' ? 'bg-gray-950 text-white font-bold shadow-md' :
-                            'text-gray-950 hover:bg-black/10 font-semibold'"
-                        class="w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-xs transition text-left">
+                    <a href="{{ route('owner.titip-jual-b2b') }}"
+                        class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs text-gray-950 hover:bg-black/10 font-semibold transition">
                         <span class="text-base">🤝</span>
                         <span>Titip Jual Mitra (B2B)</span>
-                    </button>
+                    </a>
 
                     <!-- Link Luar: Halaman Publik -->
-                    <div class="pt-4 mt-4 border-t border-black/10">
-                        <p class="px-3 text-[10px] font-extrabold uppercase tracking-wider text-black/50 mb-2">
+                    <div class="pt-3 mt-3 border-t border-black/10">
+                        <p class="px-3 text-[10px] font-extrabold uppercase tracking-wider text-black/50 mb-1.5">
                             Pintasan Toko
                         </p>
                         <a href="{{ route('katalog') }}" target="_blank"
@@ -122,39 +112,41 @@
             </div>
 
             <!-- Profile & Logout (Bottom) -->
-            <div class="p-4 border-t border-black/10" :class="mobileMenuOpen ? 'block' : 'hidden lg:block'">
+            <div class="p-3.5 border-t border-black/10" :class="mobileMenuOpen ? 'block' : 'hidden lg:block'">
                 <div class="flex items-center justify-between gap-2 p-2.5 rounded-2xl bg-black/10">
                     <div class="flex items-center gap-2.5 overflow-hidden">
                         <div
                             class="w-8 h-8 rounded-xl bg-gray-950 text-[#F1BC36] flex items-center justify-center font-bold text-xs shrink-0">
-                            {{ strtoupper(substr(Auth::user()->nama_lengkap ?? Auth::user()->name, 0, 1)) }}
+                            {{ Auth::check() ? strtoupper(substr(Auth::user()->nama_lengkap ?? Auth::user()->name, 0, 1)) : 'O' }}
                         </div>
                         <div class="overflow-hidden">
                             <p class="text-xs font-extrabold text-gray-950 truncate leading-tight">
-                                {{ Auth::user()->nama_lengkap ?? Auth::user()->name }}
+                                {{ Auth::check() ? Auth::user()->nama_lengkap ?? Auth::user()->name : 'Owner' }}
                             </p>
                             <p class="text-[10px] font-semibold text-gray-800 truncate">
-                                {{ Auth::user()->email }}
+                                {{ Auth::check() ? Auth::user()->email : '-' }}
                             </p>
                         </div>
                     </div>
 
-                    <form method="POST" action="{{ route('logout') }}" class="shrink-0">
-                        @csrf
-                        <button type="submit" title="Keluar"
-                            class="p-2 rounded-xl text-gray-950 hover:bg-red-600 hover:text-white transition">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-                            </svg>
-                        </button>
-                    </form>
+                    @if (Route::has('logout'))
+                        <form method="POST" action="{{ route('logout') }}" class="shrink-0">
+                            @csrf
+                            <button type="submit" title="Keluar"
+                                class="p-2 rounded-xl text-gray-950 hover:bg-red-600 hover:text-white transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                                </svg>
+                            </button>
+                        </form>
+                    @endif
                 </div>
             </div>
         </aside>
 
         <!-- MAIN DASHBOARD CONTENT (Canvas: #F1F1F1) -->
-        <main class="flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto">
+        <main class="flex-1 p-4 sm:p-6 lg:p-8 lg:overflow-y-auto">
 
             <!-- Top Header & Status Bar -->
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
@@ -331,18 +323,15 @@
                             mitra.
                         </p>
                     </div>
-                    <button @click="openModalAddProduct = true"
-                        class="px-4 py-2 bg-[#F1BC36] hover:bg-[#dfa61f] text-gray-950 font-bold text-xs rounded-xl transition shadow-2xs flex items-center gap-1.5 self-start sm:self-auto">
-                        <span>+ Tambah Produk Baru</span>
-                    </button>
                 </div>
 
                 @if (count($daftarProduk) === 0)
                     <div class="py-12 text-center text-xs text-gray-500">
                         <div class="text-4xl mb-2">📦</div>
                         <p class="font-bold text-gray-800 text-sm">Belum Ada Produk di Database</p>
-                        <p class="mt-1 max-w-sm mx-auto">Klik tombol <strong>"+ Tambah Produk Baru"</strong> di atas
-                            untuk memasukkan varian keripik pertama Anda.</p>
+                        <p class="mt-1 max-w-sm mx-auto">Buka menu <a href="{{ route('owner.master-produk') }}"
+                                class="font-bold text-amber-800 hover:underline">Master Produk &amp; Stok</a> untuk
+                            memasukkan varian keripik pertama Anda.</p>
                     </div>
                 @else
                     <div class="overflow-x-auto">

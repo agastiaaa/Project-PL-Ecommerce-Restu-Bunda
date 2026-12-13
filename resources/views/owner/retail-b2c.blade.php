@@ -42,17 +42,17 @@
 <body class="bg-[#F1F1F1] text-gray-800 antialiased selection:bg-[#F1BC36] selection:text-black min-h-screen"
     x-data="retailB2CUI()">
 
-    <div class="flex flex-col lg:flex-row min-h-screen">
+    <div class="flex flex-col lg:flex-row min-h-screen lg:h-screen lg:overflow-hidden">
 
         <!-- SIDEBAR OWNER -->
         <aside
-            class="w-full lg:w-72 bg-white text-gray-950 flex flex-col justify-between shrink-0 shadow-lg lg:min-h-screen sticky top-0 z-30">
+            class="w-full lg:w-72 bg-white text-gray-950 flex flex-col justify-between shrink-0 shadow-lg lg:h-screen z-30">
             <div>
                 <!-- Brand Logo & Header -->
-                <div class="p-6 border-b border-black/10 flex items-center justify-between">
+                <div class="p-5 border-b border-black/10 flex items-center justify-between">
                     <a href="{{ url('/') }}" class="flex items-center group shrink-0">
                         <img src="{{ asset('images/logo1.png') }}" alt="Logo Restu Bunda Snack"
-                            class="h-8 sm:h-9 md:h-10 xl:h-11 w-auto object-contain group-hover:scale-105 transition-transform duration-200">
+                            class="h-8 sm:h-9 md:h-10 w-auto object-contain group-hover:scale-105 transition-transform duration-200">
                     </a>
 
                     <!-- Mobile Toggle Menu Button -->
@@ -66,32 +66,30 @@
                 </div>
 
                 <!-- Navigation Links -->
-                <nav class="p-4 space-y-1.5" :class="mobileMenuOpen ? 'block' : 'hidden lg:block'">
-                    <p class="px-3 text-[10px] font-extrabold uppercase tracking-wider text-black/50 mb-2">
+                <nav class="p-3.5 space-y-1" :class="mobileMenuOpen ? 'block' : 'hidden lg:block'">
+                    <p class="px-3 text-[10px] font-extrabold uppercase tracking-wider text-black/50 mb-1.5">
                         Menu Utama
                     </p>
 
                     <a href="{{ route('dashboard') }}"
-                        class="w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-xs text-gray-950 hover:bg-black/10 font-semibold transition">
+                        class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs text-gray-950 hover:bg-black/10 font-semibold transition">
                         <span class="text-base">📊</span>
                         <span>Ringkasan &amp; Monitoring</span>
                     </a>
 
                     <a href="{{ route('owner.master-produk') }}"
-                        class="w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-xs text-gray-950 hover:bg-black/10 font-semibold transition">
+                        class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs text-gray-950 hover:bg-black/10 font-semibold transition">
                         <div class="flex items-center gap-3">
                             <span class="text-base">📦</span>
                             <span>Master Produk &amp; Stok</span>
                         </div>
-                        @if (isset($daftarProduk))
-                            <span class="text-[10px] px-2 py-0.5 rounded-full font-extrabold bg-black/15 text-black">
-                                {{ count($daftarProduk) }}
-                            </span>
-                        @endif
+                        <span class="text-[10px] px-2 py-0.5 rounded-full font-extrabold bg-black/15 text-black">
+                            {{ count($daftarProduk ?? []) }}
+                        </span>
                     </a>
 
-                    <a href="{{ Route::has('owner.retail-b2c') ? route('owner.retail-b2c') : url('/owner/retail-b2c') }}"
-                        class="w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-xs bg-gray-950 text-white font-bold shadow-md transition">
+                    <a href="{{ route('owner.retail-b2c') }}"
+                        class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs bg-gray-950 text-white font-bold shadow-md transition">
                         <div class="flex items-center gap-3">
                             <span class="text-base">🛒</span>
                             <span>Pesanan Retail B2C</span>
@@ -103,15 +101,15 @@
                         @endif
                     </a>
 
-                    <a href="{{ route('dashboard') }}"
-                        class="w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-xs text-gray-950 hover:bg-black/10 font-semibold transition">
+                    <a href="{{ route('owner.titip-jual-b2b') }}"
+                        class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs text-gray-950 hover:bg-black/10 font-semibold transition">
                         <span class="text-base">🤝</span>
                         <span>Titip Jual Mitra (B2B)</span>
                     </a>
 
                     <!-- Link Luar: Halaman Publik -->
-                    <div class="pt-4 mt-4 border-t border-black/10">
-                        <p class="px-3 text-[10px] font-extrabold uppercase tracking-wider text-black/50 mb-2">
+                    <div class="pt-3 mt-3 border-t border-black/10">
+                        <p class="px-3 text-[10px] font-extrabold uppercase tracking-wider text-black/50 mb-1.5">
                             Pintasan Toko
                         </p>
                         <a href="{{ route('katalog') }}" target="_blank"
@@ -124,7 +122,7 @@
             </div>
 
             <!-- Profile & Logout (Bottom) -->
-            <div class="p-4 border-t border-black/10" :class="mobileMenuOpen ? 'block' : 'hidden lg:block'">
+            <div class="p-3.5 border-t border-black/10" :class="mobileMenuOpen ? 'block' : 'hidden lg:block'">
                 <div class="flex items-center justify-between gap-2 p-2.5 rounded-2xl bg-black/10">
                     <div class="flex items-center gap-2.5 overflow-hidden">
                         <div
@@ -158,7 +156,7 @@
         </aside>
 
         <!-- MAIN CONTENT (Canvas: #F1F1F1) -->
-        <main class="flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto">
+        <main class="flex-1 p-4 sm:p-6 lg:p-8 lg:overflow-y-auto">
 
             <!-- Top Header -->
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
