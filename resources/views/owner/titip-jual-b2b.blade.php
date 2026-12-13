@@ -50,10 +50,10 @@
             class="w-full lg:w-72 bg-white text-gray-950 flex flex-col justify-between shrink-0 shadow-lg lg:h-screen z-30">
             <div>
                 <!-- Brand Logo & Header -->
-                <div class="p-5 border-b border-black/10 flex items-center justify-between">
+                <div class="p-4 border-b border-black/10 flex items-center justify-between">
                     <a href="{{ url('/') }}" class="flex items-center group shrink-0">
                         <img src="{{ asset('images/logo1.png') }}" alt="Logo Restu Bunda Snack"
-                            class="h-8 sm:h-9 md:h-10 w-auto object-contain group-hover:scale-105 transition-transform duration-200">
+                            class="h-8 sm:h-9 w-auto object-contain group-hover:scale-105 transition-transform duration-200">
                     </a>
 
                     <!-- Mobile Toggle Menu Button -->
@@ -67,19 +67,19 @@
                 </div>
 
                 <!-- Navigation Links -->
-                <nav class="p-3.5 space-y-1" :class="mobileMenuOpen ? 'block' : 'hidden lg:block'">
-                    <p class="px-3 text-[10px] font-extrabold uppercase tracking-wider text-black/50 mb-1.5">
+                <nav class="p-3 space-y-1" :class="mobileMenuOpen ? 'block' : 'hidden lg:block'">
+                    <p class="px-3 text-[10px] font-extrabold uppercase tracking-wider text-black/50 mb-1">
                         Menu Utama
                     </p>
 
                     <a href="{{ route('dashboard') }}"
-                        class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs text-gray-950 hover:bg-black/10 font-semibold transition">
+                        class="w-full flex items-center gap-3 px-3.5 py-2 rounded-2xl text-xs text-gray-950 hover:bg-black/10 font-semibold transition">
                         <span class="text-base">📊</span>
                         <span>Ringkasan &amp; Monitoring</span>
                     </a>
 
                     <a href="{{ route('owner.master-produk') }}"
-                        class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs text-gray-950 hover:bg-black/10 font-semibold transition">
+                        class="w-full flex items-center justify-between px-3.5 py-2 rounded-2xl text-xs text-gray-950 hover:bg-black/10 font-semibold transition">
                         <div class="flex items-center gap-3">
                             <span class="text-base">📦</span>
                             <span>Master Produk &amp; Stok</span>
@@ -90,13 +90,13 @@
                     </a>
 
                     <a href="{{ route('owner.retail-b2c') }}"
-                        class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs text-gray-950 hover:bg-black/10 font-semibold transition">
+                        class="w-full flex items-center gap-3 px-3.5 py-2 rounded-2xl text-xs text-gray-950 hover:bg-black/10 font-semibold transition">
                         <span class="text-base">🛒</span>
                         <span>Pesanan Retail B2C</span>
                     </a>
 
                     <a href="{{ route('owner.titip-jual-b2b') }}"
-                        class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs bg-gray-950 text-white font-bold shadow-md transition">
+                        class="w-full flex items-center justify-between px-3.5 py-2 rounded-2xl text-xs bg-gray-950 text-white font-bold shadow-md transition">
                         <div class="flex items-center gap-3">
                             <span class="text-base">🤝</span>
                             <span>Titip Jual Mitra (B2B)</span>
@@ -108,13 +108,29 @@
                         @endif
                     </a>
 
+                    <a href="{{ route('owner.kelola-mitra') }}"
+                        class="w-full flex items-center justify-between px-3.5 py-2 rounded-2xl text-xs text-gray-950 hover:bg-black/10 font-semibold transition">
+                        <div class="flex items-center gap-3">
+                            <span class="text-base">🗺️</span>
+                            <span>Kelola Mitra &amp; Peta</span>
+                        </div>
+                    </a>
+
+                    <a href="{{ route('owner.laporan-keuangan') }}"
+                        class="w-full flex items-center justify-between px-3.5 py-2 rounded-2xl text-xs text-gray-950 hover:bg-black/10 font-semibold transition">
+                        <div class="flex items-center gap-3">
+                            <span class="text-base">📑</span>
+                            <span>Laporan Keuangan</span>
+                        </div>
+                    </a>
+
                     <!-- Link Luar: Halaman Publik -->
-                    <div class="pt-3 mt-3 border-t border-black/10">
-                        <p class="px-3 text-[10px] font-extrabold uppercase tracking-wider text-black/50 mb-1.5">
+                    <div class="pt-2.5 mt-2.5 border-t border-black/10">
+                        <p class="px-3 text-[10px] font-extrabold uppercase tracking-wider text-black/50 mb-1">
                             Pintasan Toko
                         </p>
                         <a href="{{ route('katalog') }}" target="_blank"
-                            class="flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-semibold text-gray-950 hover:bg-black/10 transition">
+                            class="flex items-center gap-3 px-3.5 py-2 rounded-2xl text-xs font-semibold text-gray-950 hover:bg-black/10 transition">
                             <span class="text-base">🌐</span>
                             <span>Lihat Etalase Publik →</span>
                         </a>
@@ -123,7 +139,7 @@
             </div>
 
             <!-- Profile & Logout (Bottom) -->
-            <div class="p-3.5 border-t border-black/10" :class="mobileMenuOpen ? 'block' : 'hidden lg:block'">
+            <div class="p-3 border-t border-black/10" :class="mobileMenuOpen ? 'block' : 'hidden lg:block'">
                 <div class="flex items-center justify-between gap-2 p-2.5 rounded-2xl bg-black/10">
                     <div class="flex items-center gap-2.5 overflow-hidden">
                         <div
@@ -214,7 +230,8 @@
             <!-- 1. RINGKASAN METRIK KONSINYASI B2B -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
                 <!-- Card 1: Nota Berjalan -->
-                <div class="bg-white rounded-3xl p-5 border border-gray-200/90 shadow-sm flex flex-col justify-between">
+                <div
+                    class="bg-white rounded-3xl p-5 border border-gray-200/90 shadow-sm flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-2">
                             <span class="text-[11px] font-bold text-gray-500 uppercase tracking-wider">Nota Titipan

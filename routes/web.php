@@ -35,6 +35,16 @@ Route::get('/owner/titip-jual-b2b', function () {
     return view('owner.titip-jual-b2b');
 })->name('owner.titip-jual-b2b');
 
+// Halaman Kelola Mitra & Peta Sebaran (resources/views/kelola-mitra.blade.php)
+Route::get('/owner/kelola-mitra', function () {
+    return view('owner.kelola-mitra');
+})->name('owner.kelola-mitra');
+
+// Halaman Laporan Keuangan (resources/views/owner/laporan-keuangan.blade.php)
+Route::get('/owner/laporan-keuangan', function () {
+    return view('owner.laporan-keuangan');
+})->name('owner.laporan-keuangan');
+
 Route::middleware(['auth', 'verified'])->group(function () {
     // Owner Dashboard & Operational Management
     Route::get('/owner/dashboard', [OwnerController::class, 'index'])->name('dashboard');
