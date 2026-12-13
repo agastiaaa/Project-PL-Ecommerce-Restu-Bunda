@@ -20,6 +20,11 @@ Route::get('/katalog', function () {
     return view('katalog', compact('produk', 'tokoMitra'));
 })->name('katalog');
 
+// Halaman Master Produk & Stok (resources/views/master-produk.blade.php)
+Route::get('/owner/master-produk', function () {
+    return view('master-produk');
+})->name('owner.master-produk');
+
 Route::middleware(['auth', 'verified'])->group(function () {
     // Owner Dashboard & Operational Management
     Route::get('/dashboard', [OwnerController::class, 'index'])->name('dashboard');

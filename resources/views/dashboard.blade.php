@@ -33,19 +33,20 @@
 
     <div class="flex flex-col lg:flex-row min-h-screen">
 
-        <!-- SIDEBAR OWNER (Warna Tema: #F1BC36) -->
+        <!-- SIDEBAR OWNER -->
         <aside
-            class="w-full lg:w-72 bg-[#FFFF] text-gray-950 flex flex-col justify-between shrink-0 shadow-lg lg:min-h-screen sticky top-0 z-30">
+            class="w-full lg:w-72 bg-white text-gray-950 flex flex-col justify-between shrink-0 shadow-lg lg:min-h-screen sticky top-0 z-30">
             <div>
                 <!-- Brand Logo & Header -->
                 <div class="p-6 border-b border-black/10 flex items-center justify-between">
-                    <a href="/" class="flex items-center group shrink-0">
+                    <a href="{{ url('/') }}" class="flex items-center group shrink-0">
                         <img src="{{ asset('images/logo1.png') }}" alt="Logo Restu Bunda Snack"
                             class="h-8 sm:h-9 md:h-10 xl:h-11 w-auto object-contain group-hover:scale-105 transition-transform duration-200">
                     </a>
 
                     <!-- Mobile Toggle Menu Button -->
-                    <button @click="mobileMenuOpen = !mobileMenuOpen" class="lg:hidden p-2 rounded-xl bg-black/10">
+                    <button @click="mobileMenuOpen = !mobileMenuOpen" type="button"
+                        class="lg:hidden p-2 rounded-xl bg-black/10">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M4 6h16M4 12h16m-7 6h7" />
@@ -60,31 +61,28 @@
                     </p>
 
                     <!-- Tab 1: Dashboard Ringkasan -->
-                    <button @click="currentTab = 'overview'"
+                    <a href="{{ route('dashboard') }}"
                         :class="currentTab === 'overview' ? 'bg-gray-950 text-white font-bold shadow-md' :
                             'text-gray-950 hover:bg-black/10 font-semibold'"
                         class="w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-xs transition text-left">
                         <span class="text-base">📊</span>
-                        <span>Ringkasan & Monitoring</span>
-                    </button>
+                        <span>Ringkasan &amp; Monitoring</span>
+                    </a>
 
                     <!-- Tab 2: Master Produk & Stok -->
-                    <button @click="currentTab = 'produk'"
-                        :class="currentTab === 'produk' ? 'bg-gray-950 text-white font-bold shadow-md' :
-                            'text-gray-950 hover:bg-black/10 font-semibold'"
-                        class="w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-xs transition text-left">
+                    <a href="{{ route('owner.master-produk') }}"
+                        class="w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-xs text-gray-950 hover:bg-black/10 font-semibold transition text-left">
                         <div class="flex items-center gap-3">
                             <span class="text-base">📦</span>
-                            <span>Master Produk & Stok</span>
+                            <span>Master Produk &amp; Stok</span>
                         </div>
-                        <span class="text-[10px] px-2 py-0.5 rounded-full font-extrabold"
-                            :class="currentTab === 'produk' ? 'bg-[#F1BC36] text-black' : 'bg-black/15 text-black'">
+                        <span class="text-[10px] px-2 py-0.5 rounded-full font-extrabold bg-black/15 text-black">
                             {{ count($daftarProduk) }}
                         </span>
-                    </button>
+                    </a>
 
                     <!-- Tab 3: Pesanan & Transaksi B2C -->
-                    <button @click="currentTab = 'pesanan'"
+                    <button @click="currentTab = 'pesanan'" type="button"
                         :class="currentTab === 'pesanan' ? 'bg-gray-950 text-white font-bold shadow-md' :
                             'text-gray-950 hover:bg-black/10 font-semibold'"
                         class="w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-xs transition text-left">
@@ -101,7 +99,7 @@
                     </button>
 
                     <!-- Tab 4: Konsinyasi B2B -->
-                    <button @click="currentTab = 'konsinyasi'"
+                    <button @click="currentTab = 'konsinyasi'" type="button"
                         :class="currentTab === 'konsinyasi' ? 'bg-gray-950 text-white font-bold shadow-md' :
                             'text-gray-950 hover:bg-black/10 font-semibold'"
                         class="w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-xs transition text-left">
@@ -114,7 +112,7 @@
                         <p class="px-3 text-[10px] font-extrabold uppercase tracking-wider text-black/50 mb-2">
                             Pintasan Toko
                         </p>
-                        <a href="/" target="_blank"
+                        <a href="{{ route('katalog') }}" target="_blank"
                             class="flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-semibold text-gray-950 hover:bg-black/10 transition">
                             <span class="text-base">🌐</span>
                             <span>Lihat Etalase Publik →</span>
@@ -179,12 +177,12 @@
                         <span>Outlet Buka (08.00 - 21.00 WIB)</span>
                     </div>
 
-                    <!-- Button Quick Add Product -->
+                    {{-- <!-- Button Quick Add Product -->
                     <button @click="openModalAddProduct = true"
                         class="px-4 py-2.5 rounded-xl bg-[#F1BC36] hover:bg-[#dfa61f] text-gray-950 font-bold text-xs shadow-xs hover:shadow-md transition flex items-center gap-2">
                         <span class="text-sm">+</span>
                         <span>Input Produk Baru</span>
-                    </button>
+                    </button> --}}
                 </div>
             </div>
 
@@ -222,8 +220,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
 
                 <!-- Card 1: Penjualan Retail B2C -->
-                <div
-                    class="bg-white rounded-3xl p-5 border border-gray-200/90 shadow-sm flex flex-col justify-between">
+                <div class="bg-white rounded-3xl p-5 border border-gray-200/90 shadow-sm flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-2">
                             <span class="text-[11px] font-bold text-gray-500 uppercase tracking-wider">Penjualan Retail
