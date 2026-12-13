@@ -45,6 +45,11 @@ Route::get('/owner/laporan-keuangan', function () {
     return view('owner.laporan-keuangan');
 })->name('owner.laporan-keuangan');
 
+// Halaman Dashboard Konsinyasi Mitra (resources/views/mitra/dashboard-mitra.blade.php)
+Route::get('/mitra/dashboard-mitra', function () {
+    return view('mitra.dashboard-mitra');
+})->name('mitra.dashboard-mitra');
+
 Route::middleware(['auth', 'verified'])->group(function () {
     // Owner Dashboard & Operational Management
     Route::get('/owner/dashboard', [OwnerController::class, 'index'])->name('dashboard');
