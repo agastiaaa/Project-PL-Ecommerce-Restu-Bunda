@@ -20,11 +20,6 @@ Route::get('/katalog', function () {
     return view('katalog', compact('produk', 'tokoMitra'));
 })->name('katalog');
 
-// Halaman Master Produk & Stok (resources/views/owner/master-produk.blade.php)
-Route::get('/owner/master-produk', function () {
-    return view('owner.master-produk');
-})->name('owner.master-produk');
-
 // Halaman Kelola Pesanan Retail B2C (resources/views/owner/retail-b2c.blade.php)
 Route::get('/owner/retail-b2c', function () {
     return view('owner.retail-b2c');
@@ -53,6 +48,7 @@ Route::get('/mitra/dashboard-mitra', function () {
 Route::middleware(['auth', 'verified'])->group(function () {
     // Owner Dashboard & Operational Management
     Route::get('/owner/dashboard', [OwnerController::class, 'index'])->name('dashboard');
+    Route::get('/owner/master-produk', [OwnerController::class, 'masterProduk'])->name('owner.master-produk');
 
     // Product CRUD Management by Owner
     Route::post('/owner/produk', [OwnerController::class, 'storeProduk'])->name('owner.produk.store');

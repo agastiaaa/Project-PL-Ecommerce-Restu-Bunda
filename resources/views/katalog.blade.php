@@ -244,7 +244,7 @@
                                     <h3 class="text-sm font-extrabold text-gray-900 mb-1" x-text="item.nama_produk">
                                     </h3>
                                     <p class="text-xs text-gray-500 line-clamp-2 mb-3"
-                                        x-text="item.deskripsi || 'Keripik renyah khas Restu Bunda Snack.'"></p>
+                                        x-text="item.deskripsi || 'lorem'"></p>
                                     <p class="text-[11px] font-semibold text-gray-500">
                                         Stok: <span class="text-gray-800" x-text="item.stok_gudang"></span> bungkus
                                     </p>

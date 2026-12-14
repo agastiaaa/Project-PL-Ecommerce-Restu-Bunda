@@ -11,6 +11,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class OwnerController extends Controller
@@ -58,21 +59,51 @@ class OwnerController extends Controller
     }
 
     /**
-     * Input Produk Baru ke Gudang & Etalase
+     * Tampilkan Halaman Master Produk & Inventori Gudang
      */
-    public function storeProduk(Request $request): RedirectResponse
+    public function masterProduk(): View
+    {
+        $daftarProduk = Produk::latest('id_produk')->get();
+
+        return view('owner.master-produk', compact('daftarProduk'));
+    }
+
+    /**
+     * Validasi input produk & simpan foto jika ada
+     */
+    private function validateProdukData(Request $request, ?Produk $produk = null): array
     {
         $validated = $request->validate([
             'nama_produk' => ['required', 'string', 'max:150'],
+            'foto_produk' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'harga_retail' => ['required', 'numeric', 'min:0'],
             'harga_setor' => ['required', 'numeric', 'min:0'],
             'komisi_mitra' => ['required', 'numeric', 'min:0'],
             'stok_gudang' => ['required', 'integer', 'min:0'],
         ]);
 
-        Produk::create($validated);
+        unset($validated['foto_produk']);
 
-        return redirect()->route('dashboard')->with('success', 'Produk "' . $validated['nama_produk'] . '" berhasil ditambahkan ke etalase & gudang!');
+        if ($request->hasFile('foto_produk')) {
+            if ($produk && $produk->gambar) {
+                Storage::disk('public')->delete($produk->gambar);
+            }
+            $validated['gambar'] = $request->file('foto_produk')->store('produk', 'public');
+        }
+
+        return $validated;
+    }
+
+    /**
+     * Input Produk Baru ke Gudang & Etalase
+     */
+    public function storeProduk(Request $request): RedirectResponse
+    {
+        $data = $this->validateProdukData($request);
+
+        Produk::create($data);
+
+        return redirect()->route('owner.master-produk')->with('success', 'Produk "' . $data['nama_produk'] . '" berhasil ditambahkan ke etalase & gudang!');
     }
 
     /**
@@ -80,17 +111,11 @@ class OwnerController extends Controller
      */
     public function updateProduk(Request $request, Produk $produk): RedirectResponse
     {
-        $validated = $request->validate([
-            'nama_produk' => ['required', 'string', 'max:150'],
-            'harga_retail' => ['required', 'numeric', 'min:0'],
-            'harga_setor' => ['required', 'numeric', 'min:0'],
-            'komisi_mitra' => ['required', 'numeric', 'min:0'],
-            'stok_gudang' => ['required', 'integer', 'min:0'],
-        ]);
+        $data = $this->validateProdukData($request, $produk);
 
-        $produk->update($validated);
+        $produk->update($data);
 
-        return redirect()->route('dashboard')->with('success', 'Data produk "' . $produk->nama_produk . '" berhasil diperbarui!');
+        return redirect()->route('owner.master-produk')->with('success', 'Data produk "' . $produk->nama_produk . '" berhasil diperbarui!');
     }
 
     /**
@@ -99,9 +124,14 @@ class OwnerController extends Controller
     public function destroyProduk(Produk $produk): RedirectResponse
     {
         $nama = $produk->nama_produk;
+
+        if ($produk->gambar) {
+            Storage::disk('public')->delete($produk->gambar);
+        }
+
         $produk->delete();
 
-        return redirect()->route('dashboard')->with('success', 'Produk "' . $nama . '" berhasil dihapus dari sistem.');
+        return redirect()->route('owner.master-produk')->with('success', 'Produk "' . $nama . '" berhasil dihapus dari sistem.');
     }
 
     /**

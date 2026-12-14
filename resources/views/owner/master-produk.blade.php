@@ -178,13 +178,26 @@
                 </div>
             </div>
 
-            <!-- Flash Notifications (Siap menerima session dari Controller Laravel) -->
+            <!-- Flash Notifications (Animated Alert Toast) -->
             @if (session('success'))
-                <div
-                    class="mb-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 flex items-center gap-3 shadow-xs">
+                <div x-data="{ showSuccessAlert: false }"
+                    x-init="$nextTick(() => { showSuccessAlert = true }); setTimeout(() => showSuccessAlert = false, 4000)"
+                    x-cloak x-show="showSuccessAlert"
+                    x-transition:enter="ease-out duration-300"
+                    x-transition:enter-start="opacity-0 translate-y-2 sm:translate-y-0 sm:translate-x-4 scale-95"
+                    x-transition:enter-end="opacity-100 translate-y-0 sm:translate-x-0 scale-100"
+                    x-transition:leave="ease-in duration-200"
+                    x-transition:leave-start="opacity-100 scale-100"
+                    x-transition:leave-end="opacity-0 translate-x-4 scale-95"
+                    class="fixed top-5 right-5 z-50 w-[calc(100%-2.5rem)] max-w-sm bg-white border border-gray-200 rounded-2xl p-4 shadow-xl flex items-start gap-3">
                     <span
-                        class="w-7 h-7 rounded-full bg-emerald-500 text-white font-bold flex items-center justify-center text-xs">✓</span>
-                    <span class="text-xs font-bold">{{ session('success') }}</span>
+                        class="w-8 h-8 rounded-xl bg-[#F1BC36]/20 border border-[#F1BC36]/40 text-emerald-600 font-black flex items-center justify-center text-sm shrink-0">✓</span>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-xs font-extrabold text-gray-900">Berhasil</p>
+                        <p class="text-xs font-medium text-gray-600 mt-0.5 leading-relaxed">{{ session('success') }}</p>
+                    </div>
+                    <button type="button" @click="showSuccessAlert = false"
+                        class="text-gray-400 hover:text-gray-700 text-xs font-bold p-1 shrink-0">✕</button>
                 </div>
             @endif
 
@@ -342,8 +355,8 @@
                                         <td class="py-3.5 px-3">
                                             <div
                                                 class="w-12 h-12 rounded-2xl overflow-hidden bg-gray-100 border border-gray-200 flex items-center justify-center shrink-0">
-                                                @if (!empty($p->foto_produk))
-                                                    <img src="{{ asset('storage/' . $p->foto_produk) }}"
+                                                @if (!empty($p->gambar))
+                                                    <img src="{{ asset('storage/' . $p->gambar) }}"
                                                         alt="{{ $p->nama_produk }}"
                                                         class="w-full h-full object-cover">
                                                 @else
@@ -393,17 +406,12 @@
                                                 class="px-2.5 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold text-[11px] transition">
                                                 Edit Stok
                                             </button>
-                                            <!-- Delete Form -->
-                                            <form action="{{ route('owner.produk.destroy', $p->id_produk) }}"
-                                                method="POST" class="inline"
-                                                onsubmit="return confirm('Yakin ingin menghapus varian {{ $p->nama_produk }}?')">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button type="submit"
-                                                    class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 font-bold text-[11px] transition">
-                                                    Hapus
-                                                </button>
-                                            </form>
+                                            <!-- Delete Button (Custom Alert Modal) -->
+                                            <button type="button"
+                                                @click="confirmDeleteProduct({ id: {{ $p->id_produk }}, nama: {{ json_encode($p->nama_produk) }} })"
+                                                class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 font-bold text-[11px] transition">
+                                                Hapus
+                                            </button>
                                         </td>
                                     </tr>
                                 @endforeach
@@ -429,6 +437,8 @@
                 </div>
 
                 <form action="{{ route('owner.produk.store') }}" method="POST" enctype="multipart/form-data"
+                    x-data="{ submitting: false }"
+                    @submit="if (submitting) { $event.preventDefault(); } else { submitting = true; }"
                     class="space-y-3.5 text-xs">
                     @csrf
 
@@ -493,9 +503,10 @@
                             class="px-4 py-2 bg-gray-100 rounded-xl font-bold text-gray-600">
                             Batal
                         </button>
-                        <button type="submit"
-                            class="px-4 py-2 bg-[#F1BC36] hover:bg-[#dfa61f] text-gray-950 font-bold rounded-xl shadow-xs">
-                            Simpan ke Gudang
+                        <button type="submit" :disabled="submitting"
+                            :class="submitting ? 'opacity-60 cursor-not-allowed' : ''"
+                            class="px-4 py-2 bg-[#F1BC36] hover:bg-[#dfa61f] text-gray-950 font-bold rounded-xl shadow-xs transition">
+                            <span x-text="submitting ? 'Menyimpan...' : 'Simpan ke Gudang'"></span>
                         </button>
                     </div>
                 </form>
@@ -590,6 +601,61 @@
         </div>
     </div>
 
+    <!-- MODAL 3: KONFIRMASI HAPUS PRODUK -->
+    <div x-cloak x-show="openModalDeleteProduct" @keydown.escape.window="openModalDeleteProduct = false"
+        class="fixed inset-0 z-50 overflow-y-auto">
+        <div x-show="openModalDeleteProduct"
+            x-transition:enter="ease-out duration-200" x-transition:enter-start="opacity-0"
+            x-transition:enter-end="opacity-100" x-transition:leave="ease-in duration-150"
+            x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
+            class="fixed inset-0 bg-black/50 backdrop-blur-xs" @click="openModalDeleteProduct = false"></div>
+
+        <div class="flex min-h-screen items-center justify-center p-4">
+            <div x-show="openModalDeleteProduct"
+                x-transition:enter="ease-out duration-200"
+                x-transition:enter-start="opacity-0 scale-95 translate-y-2"
+                x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+                x-transition:leave="ease-in duration-150"
+                x-transition:leave-start="opacity-100 scale-100 translate-y-0"
+                x-transition:leave-end="opacity-0 scale-95 translate-y-2"
+                class="relative w-full max-w-sm bg-white rounded-3xl p-6 shadow-2xl border border-gray-100 z-10 text-center">
+
+                <div
+                    class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-[#F1BC36]/20 border border-[#F1BC36]/40 flex items-center justify-center">
+                    <svg class="w-7 h-7 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
+                </div>
+
+                <h3 class="text-base font-extrabold text-gray-900">Hapus Varian Produk?</h3>
+                <p class="text-xs text-gray-500 mt-1.5 leading-relaxed">
+                    Data dan foto produk berikut akan dihapus permanen dari gudang &amp; katalog:
+                </p>
+
+                <div class="mt-3 p-3 rounded-2xl bg-[#F1F1F1] border border-gray-200/80">
+                    <p class="text-xs font-extrabold text-gray-900" x-text="deleteTarget.nama"></p>
+                    <p class="text-[10px] font-semibold text-gray-500 mt-0.5"
+                        x-text="'ID Produk: #RB-' + String(deleteTarget.id).padStart(3, '0')"></p>
+                </div>
+
+                <form :action="'/owner/produk/' + deleteTarget.id" method="POST"
+                    class="mt-5 flex items-center justify-center gap-2.5 text-xs">
+                    @csrf
+                    @method('DELETE')
+                    <button type="button" @click="openModalDeleteProduct = false"
+                        class="flex-1 px-4 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold rounded-xl transition">
+                        Batal
+                    </button>
+                    <button type="submit"
+                        class="flex-1 px-4 py-2.5 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl shadow-xs transition">
+                        Ya, Hapus
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
     <!-- Alpine.js Murni untuk Kontrol State UI Modal & Pratinjau Gambar -->
     <script>
         function masterProdukUI() {
@@ -597,8 +663,13 @@
                 mobileMenuOpen: false,
                 openModalAddProduct: false,
                 openModalEditProduct: false,
+                openModalDeleteProduct: false,
                 addPhotoPreview: null,
                 editPhotoPreview: null,
+                deleteTarget: {
+                    id: '',
+                    nama: ''
+                },
                 editForm: {
                     id_produk: '',
                     nama_produk: '',
@@ -634,8 +705,13 @@
                         komisi_mitra: p.komisi_mitra,
                         stok_gudang: p.stok_gudang
                     };
-                    this.editPhotoPreview = p.foto_produk ? ('/storage/' + p.foto_produk) : null;
+                    this.editPhotoPreview = p.gambar ? ('/storage/' + p.gambar) : null;
                     this.openModalEditProduct = true;
+                },
+
+                confirmDeleteProduct(item) {
+                    this.deleteTarget = item;
+                    this.openModalDeleteProduct = true;
                 }
             };
         }

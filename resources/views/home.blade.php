@@ -392,13 +392,13 @@
             <!-- Header Section 4 -->
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal-scroll">
                 <div>
-                    <span
+                    {{-- <span
                         class="inline-block px-3.5 py-1.5 rounded-full bg-amber-100/80 text-amber-900 text-xs font-bold uppercase tracking-wider mb-3">
                         Cuplikan Etalase
-                    </span>
+                    </span> --}}
                     <h2
                         class="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-gray-900 tracking-tight">
-                        Varian Produk Terlaris Kami
+                        Varian Produk Kami
                     </h2>
                 </div>
                 <p class="text-sm text-gray-600 max-w-md leading-relaxed">
