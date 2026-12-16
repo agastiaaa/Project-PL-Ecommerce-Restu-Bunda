@@ -55,16 +55,16 @@
 <body class="bg-[#F1F1F1] text-gray-800 antialiased selection:bg-[#F1BC36] selection:text-black min-h-screen"
     x-data="mitraDashboardUI()">
 
-    <div class="flex flex-col lg:flex-row min-h-screen">
+    <div class="flex flex-col lg:flex-row min-h-screen lg:h-screen lg:overflow-hidden">
 
         <!-- SIDEBAR MITRA WARUNG -->
         <aside
-            class="w-full lg:w-72 bg-white text-gray-950 flex flex-col justify-between shrink-0 shadow-lg lg:min-h-screen sticky top-0 z-30">
+            class="w-full lg:w-72 bg-white text-gray-950 flex flex-col justify-between shrink-0 shadow-lg lg:h-screen sticky top-0 z-30">
             <div>
-                <div class="p-6 border-b border-black/10 flex items-center justify-between">
+                <div class="p-4 border-b border-black/10 flex items-center justify-between">
                     <a href="{{ url('/') }}" class="flex items-center group shrink-0">
                         <img src="{{ asset('images/logo1.png') }}" alt="Logo Restu Bunda Snack"
-                            class="h-8 sm:h-9 md:h-10 xl:h-11 w-auto object-contain group-hover:scale-105 transition-transform duration-200">
+                            class="h-8 sm:h-9 w-auto object-contain group-hover:scale-105 transition-transform duration-200">
                     </a>
 
                     <button @click="mobileMenuOpen = !mobileMenuOpen" type="button"
@@ -76,13 +76,13 @@
                     </button>
                 </div>
 
-                <nav class="p-4 space-y-1.5" :class="mobileMenuOpen ? 'block' : 'hidden lg:block'">
-                    <p class="px-3 text-[10px] font-extrabold uppercase tracking-wider text-black/50 mb-2">
+                <nav class="p-3 space-y-1" :class="mobileMenuOpen ? 'block' : 'hidden lg:block'">
+                    <p class="px-3 text-[10px] font-extrabold uppercase tracking-wider text-black/50 mb-1">
                         Portal Mitra Warung
                     </p>
 
                     <a href="{{ Route::has('mitra.dashboard-mitra') ? route('mitra.dashboard-mitra') : (Route::has('mitra.dashboard') ? route('mitra.dashboard') : url('/mitra/dashboard-mitra')) }}"
-                        class="w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-xs bg-gray-950 text-white font-bold shadow-md transition">
+                        class="w-full flex items-center justify-between px-3.5 py-2 rounded-2xl text-xs bg-gray-950 text-white font-bold shadow-md transition">
                         <div class="flex items-center gap-3">
                             <span class="text-base">🏪</span>
                             <span>Dashboard Konsinyasi</span>
@@ -96,13 +96,13 @@
                     </a>
 
                     <button type="button" @click="openScanModal()"
-                        class="w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-xs text-gray-950 hover:bg-black/10 font-semibold transition text-left">
+                        class="w-full flex items-center gap-3 px-3.5 py-2 rounded-2xl text-xs text-gray-950 hover:bg-black/10 font-semibold transition text-left">
                         <span class="text-base">📷</span>
                         <span>Scan QR Barang Masuk</span>
                     </button>
 
                     <a href="#riwayat-konsinyasi"
-                        class="w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-xs text-gray-950 hover:bg-black/10 font-semibold transition">
+                        class="w-full flex items-center justify-between px-3.5 py-2 rounded-2xl text-xs text-gray-950 hover:bg-black/10 font-semibold transition">
                         <div class="flex items-center gap-3">
                             <span class="text-base">🧾</span>
                             <span>Riwayat Nota &amp; Bon PDF</span>
@@ -112,18 +112,18 @@
                         </span>
                     </a>
 
-                    <div class="pt-4 mt-4 border-t border-black/10 space-y-1">
-                        <p class="px-3 text-[10px] font-extrabold uppercase tracking-wider text-black/50 mb-2">
+                    <div class="pt-2.5 mt-2.5 border-t border-black/10 space-y-1">
+                        <p class="px-3 text-[10px] font-extrabold uppercase tracking-wider text-black/50 mb-1">
                             Pintasan Akun
                         </p>
                         <a href="{{ route('katalog') }}" target="_blank"
-                            class="flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-semibold text-gray-950 hover:bg-black/10 transition">
+                            class="flex items-center gap-3 px-3.5 py-2 rounded-2xl text-xs font-semibold text-gray-950 hover:bg-black/10 transition">
                             <span class="text-base">🛍️</span>
                             <span>Lihat Katalog Harga Mitra →</span>
                         </a>
                         @if (Route::has('profile.edit'))
                             <a href="{{ route('profile.edit') }}"
-                                class="flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-semibold text-gray-950 hover:bg-black/10 transition">
+                                class="flex items-center gap-3 px-3.5 py-2 rounded-2xl text-xs font-semibold text-gray-950 hover:bg-black/10 transition">
                                 <span class="text-base">⚙️</span>
                                 <span>Pengaturan Profil Akun</span>
                             </a>
@@ -133,7 +133,7 @@
             </div>
 
             <!-- Profile & Logout -->
-            <div class="p-4 border-t border-black/10" :class="mobileMenuOpen ? 'block' : 'hidden lg:block'">
+            <div class="p-3 border-t border-black/10" :class="mobileMenuOpen ? 'block' : 'hidden lg:block'">
                 <div class="flex items-center justify-between gap-2 p-2.5 rounded-2xl bg-black/10">
                     <div class="flex items-center gap-2.5 overflow-hidden">
                         <div
@@ -167,7 +167,7 @@
         </aside>
 
         <!-- MAIN CONTENT -->
-        <main class="flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto">
+        <main class="flex-1 p-4 sm:p-6 lg:p-8 lg:overflow-y-auto">
 
             <!-- Top Header -->
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
