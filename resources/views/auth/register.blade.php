@@ -80,6 +80,16 @@
             Daftar
         </button>
 
+        {{-- Kembali --}}
+        @php
+            $prevUrl = url()->previous();
+            $backUrl = (!$prevUrl || $prevUrl === url()->current() || str_contains($prevUrl, '/login') || str_contains($prevUrl, '/register')) ? route('home') : $prevUrl;
+        @endphp
+        <a href="{{ $backUrl }}"
+            class="block w-full text-center bg-[#F1F1F1] hover:bg-[#F1BC36]/10 border border-[#F1BC36] text-[#F1BC36] font-semibold rounded-xl py-2.5 text-sm transition-colors duration-150">
+            Kembali
+        </a>
+
         {{-- Ke Login --}}
         <p class="text-center text-sm text-gray-500 pt-1">
             Sudah punya akun?
